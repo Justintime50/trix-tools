@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## v0.3.3 (2026-12-12)
+
+- Bumps dependencies
+
 ## v0.3.2 (2025-12-03)
 
 - Fixes newline/linebreak rendering in code blocks
