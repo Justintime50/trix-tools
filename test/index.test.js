@@ -1,4 +1,3 @@
-/* eslint-env node, mocha */
 import { assert } from 'chai';
 
 import { registerTrixPlugin, renderTrixContent } from '../index.js';
@@ -129,7 +128,7 @@ describe('youtube plugin', function () {
     );
   });
 
-  it('returns an embedded youtube iframe when provided a youtube embeded iframe', function () {
+  it('returns an embedded youtube iframe when provided a youtube embedded iframe', function () {
     const html = renderTrixContent(
       '&lt;iframe width="560" height="315" src="https://www.youtube.com/embed/abc123?si=xyz" title="youtube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;'
     );
