@@ -2,7 +2,7 @@
 
 ## v1.0.0 (2026-12-28)
 
-- BREAKING: Drops support for Node 16, 18 and 20 ([upgrade guide](UPGRADE_GUIDE.md#upgrading-from-0x-to-10))
+- BREAKING: Drops support for Node 16, 18 and 20
 - Fixes tweet blockquotes being mangled when rendered
 - Fixes HTML entities such as `&amp;` and `&mdash;` showing literally in escaped tweet embeds
 - Fixes image and YouTube URLs inside existing HTML tags being replaced
