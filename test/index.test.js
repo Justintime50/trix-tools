@@ -77,14 +77,14 @@ describe('twitter plugin', function () {
 
   it('returns an embedded tweet blockquote when provided a twitter blockquote', function () {
     const blockquote =
-      '<blockquote class="twitter-tweet"><p lang="en" dir="ltr">test content <a href="https://t.co/abc">pic.twitter.com/abc</a></p>&mdash; Justintime50 (@Justintime_50) <a href="https://twitter.com/Justintime_50/status/123?ref_src=abc">December 7, 2023</a></blockquote>';
-    const escaped = blockquote.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      '<blockquote class="twitter-tweet"><p lang="en" dir="ltr">Tom &amp; Jerry <a href="https://t.co/abc">pic.twitter.com/abc</a></p>&mdash; Justintime50 (@Justintime_50) <a href="https://twitter.com/Justintime_50/status/123?ref_src=abc">December 7, 2023</a></blockquote>';
+    const escaped = blockquote.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const html = renderTrixContent(
       `${escaped} &lt;script async src="https://platform.twitter.com/widgets.js" charset="utf-8"&gt;&lt;/script&gt;`
     );
     assert.equal(
       html,
-      '<blockquote class="twitter-tweet"><div class="trix-tools-tweet-loading">Loading tweet…</div><p lang="en" dir="ltr">test content <a href="https://t.co/abc">pic.twitter.com/abc</a></p>&mdash; Justintime50 (@Justintime_50) <a href="https://twitter.com/Justintime_50/status/123?ref_src=abc">December 7, 2023</a></blockquote> '
+      '<blockquote class="twitter-tweet"><div class="trix-tools-tweet-loading">Loading tweet…</div><p lang="en" dir="ltr">Tom &amp; Jerry <a href="https://t.co/abc">pic.twitter.com/abc</a></p>&mdash; Justintime50 (@Justintime_50) <a href="https://twitter.com/Justintime_50/status/123?ref_src=abc">December 7, 2023</a></blockquote> '
     );
     assert.equal(renderTrixContent(blockquote), blockquote);
   });
