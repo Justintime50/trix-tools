@@ -1,4 +1,4 @@
-import { assert, describe, it } from 'vitest';
+import { assert, describe, it, vi } from 'vitest';
 
 import { registerTrixPlugin, renderTrixContent } from '../index.js';
 
@@ -57,13 +57,20 @@ describe('twitter plugin', function () {
       '<blockquote class="twitter-tweet"><div class="trix-tools-tweet-loading">Loading tweet…</div><a href="https://twitter.com/Justintime_50/status/123"></a></blockquote>'
     );
 
-    const { document } = global;
-    delete global.document;
+    assert.equal(renderTrixContent('<a href="https://twitter.com/Justintime_50/status/123">View tweet</a>'), html);
+
+    vi.stubGlobal('document', undefined);
     try {
-      renderTrixContent('https://twitter.com/Justintime_50/status/123');
+      assert.equal(renderTrixContent('https://twitter.com/Justintime_50/status/123'), html);
+      assert.equal(
+        renderTrixContent(
+          '&lt;blockquote class="twitter-tweet"&gt;Tom &amp; Jerry &mdash; &#33; &#x41;&lt;/blockquote&gt;'
+        ),
+        '<blockquote class="twitter-tweet"><div class="trix-tools-tweet-loading">Loading tweet…</div>Tom & Jerry — ! A</blockquote>'
+      );
       await new Promise((resolve) => setTimeout(resolve, 0));
     } finally {
-      global.document = document;
+      vi.unstubAllGlobals();
     }
   });
 
