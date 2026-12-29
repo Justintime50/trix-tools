@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## v0.4.0 (2026-12-28)
+
+- BREAKING: Drops support for Node 16, 18 and 20
+- Fixes tweet blockquotes being mangled when rendered
+- Fixes HTML entities such as `&amp;` and `&mdash;` showing literally in escaped tweet embeds
+- Fixes image and YouTube URLs inside existing HTML tags being replaced
+- Fixes a crash when rendering tweets outside the browser
+- Removes tests and workflow files from the published npm package
+- Switches tests from Mocha, Chai and c8 to Vitest
+- Bumps development dependencies and the Codecov GitHub Action
+- Fixes typos in the README and test names
+
 ## v0.3.3 (2026-12-12)
 
 - Bumps dependencies

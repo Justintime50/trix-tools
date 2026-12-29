@@ -1,5 +1,4 @@
-/* eslint-env node, mocha */
-import { assert } from 'chai';
+import { assert, describe, it, vi } from 'vitest';
 
 import { registerTrixPlugin, renderTrixContent } from '../index.js';
 
@@ -43,16 +42,36 @@ describe('images plugin', function () {
   it('returns an html image tag when an image link is provided', function () {
     const html = renderTrixContent('https://example.com/image.png');
     assert.equal(html, '<img src="https://example.com/image.png" style="max-width:100%;height:auto;">');
+
+    const existing = '<figure class="attachment"><img src="https://example.com/image.png"></figure>';
+    assert.equal(renderTrixContent(existing), existing);
+    assert.equal(renderTrixContent(html), html);
   });
 });
 
 describe('twitter plugin', function () {
-  it('returns an embedded tweet blockquote when provided a twitter link', function () {
+  it('returns an embedded tweet blockquote when provided a twitter link', async function () {
     const html = renderTrixContent('https://twitter.com/Justintime_50/status/123');
     assert.equal(
       html,
       '<blockquote class="twitter-tweet"><div class="trix-tools-tweet-loading">Loading tweet…</div><a href="https://twitter.com/Justintime_50/status/123"></a></blockquote>'
     );
+
+    assert.equal(renderTrixContent('<a href="https://twitter.com/Justintime_50/status/123">View tweet</a>'), html);
+
+    vi.stubGlobal('document', undefined);
+    try {
+      assert.equal(renderTrixContent('https://twitter.com/Justintime_50/status/123'), html);
+      assert.equal(
+        renderTrixContent(
+          '&lt;blockquote class="twitter-tweet"&gt;Tom &amp; Jerry &mdash; &#33; &#x41;&lt;/blockquote&gt;'
+        ),
+        '<blockquote class="twitter-tweet"><div class="trix-tools-tweet-loading">Loading tweet…</div>Tom & Jerry — ! A</blockquote>'
+      );
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it('returns an embedded tweet blockquote when provided an x link', function () {
@@ -64,13 +83,17 @@ describe('twitter plugin', function () {
   });
 
   it('returns an embedded tweet blockquote when provided a twitter blockquote', function () {
+    const blockquote =
+      '<blockquote class="twitter-tweet"><p lang="en" dir="ltr">Tom &amp; Jerry <a href="https://t.co/abc">pic.twitter.com/abc</a></p>&mdash; Justintime50 (@Justintime_50) <a href="https://twitter.com/Justintime_50/status/123?ref_src=abc">December 7, 2023</a></blockquote>';
+    const escaped = blockquote.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const html = renderTrixContent(
-      '<blockquote class="twitter-tweet"><p lang="en" dir="ltr">test content <a href="https://t.co/abc">pic.twitter.com/abc</a></p>&mdash; Justintime50 (@Justintime_50) <a href="https://twitter.com/Justintime_50/status/123?ref_src=abc">December 7, 2023</a></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>'
+      `${escaped} &lt;script async src="https://platform.twitter.com/widgets.js" charset="utf-8"&gt;&lt;/script&gt;`
     );
     assert.equal(
       html,
-      '<blockquote class="twitter-tweet"><p lang="en" dir="ltr">test content <a href="https://t.co/abc">pic.twitter.com/abc</a></p>&mdash; Justintime50 (@Justintime_50) <blockquote class="twitter-tweet"><div class="trix-tools-tweet-loading">Loading tweet…</div><a href="<blockquote class="twitter-tweet"><div class="trix-tools-tweet-loading">Loading tweet…</div><a href="https://twitter.com/Justintime_50/status/123?ref_src=abc">"></a></blockquote></a></blockquote></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>'
+      '<blockquote class="twitter-tweet"><div class="trix-tools-tweet-loading">Loading tweet…</div><p lang="en" dir="ltr">Tom &amp; Jerry <a href="https://t.co/abc">pic.twitter.com/abc</a></p>&mdash; Justintime50 (@Justintime_50) <a href="https://twitter.com/Justintime_50/status/123?ref_src=abc">December 7, 2023</a></blockquote> '
     );
+    assert.equal(renderTrixContent(blockquote), blockquote);
   });
 });
 
@@ -99,6 +122,9 @@ describe('youtube plugin', function () {
       html,
       '<iframe width="560" height="315" src="https://youtube.com/embed/abc123" frameborder="0" allowfullscreen></iframe>'
     );
+
+    const link = '<a href="https://www.youtube.com/watch?v=abc123">Watch this</a>';
+    assert.equal(renderTrixContent(link), link);
   });
 
   it('returns an embedded youtube iframe when provided a youtu.be link', function () {
@@ -109,7 +135,7 @@ describe('youtube plugin', function () {
     );
   });
 
-  it('returns an embedded youtube iframe when provided a youtube embeded iframe', function () {
+  it('returns an embedded youtube iframe when provided a youtube embedded iframe', function () {
     const html = renderTrixContent(
       '&lt;iframe width="560" height="315" src="https://www.youtube.com/embed/abc123?si=xyz" title="youtube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;'
     );
@@ -121,7 +147,7 @@ describe('youtube plugin', function () {
 });
 
 describe('custom plugin', function () {
-  it('registers and uses a custom plugin when provied', function () {
+  it('registers and uses a custom plugin when provided', function () {
     registerTrixPlugin('custom', (html) => {
       return html.replace(/foo/g, 'bar');
     });
