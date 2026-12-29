@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## v0.3.4 (2026-12-28)
+
+- Fixes tweet blockquotes being mangled when rendered
+- Fixes image and YouTube URLs inside existing HTML tags being replaced
+- Fixes a crash when rendering tweets outside the browser
+- Removes tests and workflow files from the published npm package
+
 ## v0.3.3 (2026-12-12)
 
 - Bumps dependencies
