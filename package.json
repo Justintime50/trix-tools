@@ -3,6 +3,11 @@
   "version": "0.3.3",
   "description": "Tools for the Trix Text Editor.",
   "main": "index.js",
+  "files": [
+    "index.js",
+    "lib",
+    "CHANGELOG.md"
+  ],
   "type": "module",
   "engines": {
     "node": ">=16"
