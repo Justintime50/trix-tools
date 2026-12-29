@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## v1.0.0 (2026-12-28)
+## v0.4.0 (2026-12-28)
 
 - BREAKING: Drops support for Node 16, 18 and 20
 - Fixes tweet blockquotes being mangled when rendered
