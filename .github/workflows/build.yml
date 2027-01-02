@@ -6,39 +6,43 @@ on:
       - main
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: justintime50/composite-actions/bootstrap-node@v1
+      - uses: justintime50/composite-actions/bootstrap-node@3f9ad263b0f4b679f85015f7abff125bcbd36c2d # v0.9.0
       - name: Install dependencies
-        run: npm install
-      - name: Run Eslint
-        run: |
-          npm run lint
-          npm run format-check
+        run: just install
+      - name: Run lint
+        run: just lint
+      - name: Run dependency audit
+        run: just audit
   test:
     runs-on: ubuntu-latest
     strategy:
       matrix:
         nodeversion: ['22', '24', '26']
     steps:
-      - uses: justintime50/composite-actions/bootstrap-node@v1
+      - uses: justintime50/composite-actions/bootstrap-node@3f9ad263b0f4b679f85015f7abff125bcbd36c2d # v0.9.0
         with:
           node-version: ${{ matrix.nodeversion }}
       - name: Install dependencies
-        run: npm install
+        run: just install
       - name: Run tests
-        run: npm run test
+        run: just test
   coverage:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - uses: justintime50/composite-actions/bootstrap-node@v1
+      - uses: justintime50/composite-actions/bootstrap-node@3f9ad263b0f4b679f85015f7abff125bcbd36c2d # v0.9.0
       - name: Install dependencies
-        run: npm install
-      - name: Run tests
-        run: npm run coverage
-      - uses: codecov/codecov-action@v7
+        run: just install
+      - name: Run coverage
+        run: just coverage
+      - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
