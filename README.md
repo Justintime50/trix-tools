@@ -96,11 +96,11 @@ trixContent.innerHTML = renderTrixContent(trixContent.innerHTML, { custom: true 
 
 ```bash
 # Lint the project
-npm run lint
+just lint
 
 # Run tests
-npm run test
+just test
 
 # Run test coverage
-npm run coverage
+just coverage
 ```
